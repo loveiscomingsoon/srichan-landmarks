@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='srichan-20261204-walk2';
+const CACHE='srichan-20261204-walk3';
 const CORE=["shops.js","walk.html","walk.svg","compat.html", "index.html", "compat.js", "app.js", "devices.js", "style.css", "compat.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "data/landmarks.geojson", "data/zones.geojson", "data/legacy.geojson", "data/buildings.geojson", "data/roads.geojson", "data/pois.geojson", "data/meta.json", "data/qc.json"];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting();})()));
