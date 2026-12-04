@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='srichan-20261204-walk1';
-const CORE=["walk.html","walk.svg","compat.html", "index.html", "compat.js", "app.js", "devices.js", "style.css", "compat.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "data/landmarks.geojson", "data/zones.geojson", "data/legacy.geojson", "data/buildings.geojson", "data/roads.geojson", "data/pois.geojson", "data/meta.json", "data/qc.json"];
+const CACHE='srichan-20261204-walk2';
+const CORE=["shops.js","walk.html","walk.svg","compat.html", "index.html", "compat.js", "app.js", "devices.js", "style.css", "compat.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "data/landmarks.geojson", "data/zones.geojson", "data/legacy.geojson", "data/buildings.geojson", "data/roads.geojson", "data/pois.geojson", "data/meta.json", "data/qc.json"];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(CORE.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('srichan-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
